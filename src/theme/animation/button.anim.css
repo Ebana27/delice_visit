@@ -1,0 +1,75 @@
+/*
+* animation/button.anim.css
+* ../../../index.html
+* Fichier qui contient l'animation des boutons sur tout le site internet.
+*
+* Effet "machine à sous" : au survol, le texte défile une fois sur lui-même
+* comme les motifs d'un rouleau de casino, puis se repose sur le mot.
+*
+* HTML attendu :
+* <button class="__btn">
+*     <span class="__btn_label">
+*         <span class="__btn_reel" data-text="Mon texte">Mon texte</span>
+*     </span>
+* </button>
+*/
+
+.__btn {
+    --btn-line: 1.4em; /* hauteur d'une ligne du rouleau */
+}
+
+/* Fenêtre : ne laisse voir qu'une seule ligne à la fois */
+.__btn_label {
+    display: block;
+    height: var(--btn-line);
+    line-height: var(--btn-line);
+    overflow: hidden;
+}
+
+/* Rouleau : [copie] [texte réel] [copie] */
+.__btn_reel {
+    display: block;
+    transform: translateY(calc(var(--btn-line) * -1)); /* repos sur le texte réel */
+}
+
+.__btn_reel::before,
+.__btn_reel::after {
+    content: attr(data-text);
+    display: block;
+    height: var(--btn-line);
+}
+
+/* Le texte réel est la ligne du milieu (nœud texte anonyme) */
+
+.__btn:hover .__btn_reel,
+.__btn:focus-visible .__btn_reel {
+    animation: __slot_spin 0.8s linear 1 both;
+}
+
+@keyframes __slot_spin {
+    /* Départ du texte réel, il descend vers la copie du haut */
+    0% {
+        transform: translateY(calc(var(--btn-line) * -1));
+        animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+    }
+    /* Copie du haut visible */
+    45% {
+        transform: translateY(0);
+    }
+    /* Saut invisible vers la copie du bas (même texte) */
+    45.01% {
+        transform: translateY(calc(var(--btn-line) * -2));
+        animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1.15);
+    }
+    /* Le rouleau se pose sur le texte réel, avec un petit rebond */
+    100% {
+        transform: translateY(calc(var(--btn-line) * -1));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__btn:hover .__btn_reel,
+    .__btn:focus-visible .__btn_reel {
+        animation: none;
+    }
+}

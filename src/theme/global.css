@@ -1,44 +1,121 @@
 /*
-* global.css 
+* global.css
 * ../../index.html
-* Fichier qui contient le style global du site internet. 
+* Fichier qui contient le style global du site internet.
 * body, html, *, element de base (a, li, tableau) etc
 */
 
-/*Ce fichier hérite de base.css */
-@import('base.css');
+/* Ce fichier hérite de base.css */
+/* (Les @import doivent rester tout en haut du fichier, avant toute règle) */
+@import url("base.css");
+@import url("./animation/button.anim.css");
 
 /* ----------------------------------------------------------- */
                     /* STYLE DESKTOP */
 /* ----------------------------------------------------------- */
 
 * {
-    /*Regle de style*/
+    box-sizing: border-box;
 }
 
 html {
-    /*Regle de style*/
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+}
+
+body:not('.__container1') {
+    margin: 20px;
+    padding: 12px;
 }
 
 body {
-    /*Regle de style*/
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--eggshell);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+/* Accessibilité : focus visible partout */
+:focus-visible {
+    outline: 3px solid var(--yellow-green);
+    outline-offset: 3px;
 }
 
 header {
-    /*Regle de style*/
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
 }
 
 main {
-    /*Regle de style*/
+    display: block;
 }
 
 footer {
-    /*Regle de style*/
+    display: block;
 }
 
-/* Styles des taleaux */
+/* Bouton de base (l'animation est dans animation/button.anim.css) */
+.__btn {
+    display: inline-block;
+    padding: 1.2em;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--yellow-green);
+    color: var(--pine-teal);
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.__btn:hover {
+    background-color: var(--eggshell);
+}
+
+/* Styles des tableaux */
 
 
 /* ----------------------------------------------------------- */
                     /* STYLE MOBILE */
 /* ----------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    body {
+        margin: 10px;
+        padding: 6px;
+    }
+}

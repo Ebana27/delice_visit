@@ -1,0 +1,232 @@
+/*
+* styles.css
+* ./index.html
+* Styles propres à la page d'accueil : header, hero et vidéo de fond.
+*/
+
+/* ----------------------------------------------------------- */
+                    /* STYLE DESKTOP */
+/* ----------------------------------------------------------- */
+body, html {padding: 0; margin: 0;}
+
+/* Conteneur du hero : occupe l'écran (moins la marge et le padding du body) */
+.__container1 {
+    position: relative;
+    isolation: isolate; /* garde les z-index négatifs à l'intérieur du hero */
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 64px);
+    min-height: calc(100svh - 64px);
+    overflow: hidden;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background-color: var(--pine-teal); /* couleur de secours si la vidéo ne charge pas */
+}
+
+.__container1::selection {
+    background-color: transparent;
+}
+
+/* ---------- Vidéo en fond ---------- */
+
+.__video_main {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.__video_main video {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Voile pour garder le texte lisible */
+.__container1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top, hsla(162, 85%, 10%, 0.85) 0%, hsla(162, 85%, 10%, 0) 60%),
+        linear-gradient(to bottom, hsla(162, 85%, 10%, 0.6) 0%, hsla(162, 85%, 10%, 0) 50%);
+    pointer-events: none;
+}
+
+/* ---------- Navbar ---------- */
+
+header {
+    padding: 24px 40px;
+}
+
+.__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.__logo img {
+    width: auto;
+    height: 44px;
+}
+
+.__logo h1 {
+    font-size: 1.25rem;
+    letter-spacing: 0.01em;
+}
+
+.__nav_item ul {
+    display: flex;
+    gap: 32px;
+}
+
+.__nav_item a {
+    position: relative;
+    padding-block: 6px;
+    font-size: 0.95rem;
+    color: white;
+}
+
+/* Soulignement qui se dessine au survol */
+.__nav_item a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--yellow-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.__nav_item a:hover::after,
+.__nav_item a:focus-visible::after,
+.__nav_item a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Bouton "Explorer plus" : version contour */
+.__exploring_btn {
+    background-color: transparent;
+    border: 2px solid var(--eggshell);
+    color: var(--eggshell);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.__exploring_btn:hover {
+    background-color: var(--eggshell);
+    color: var(--pine-teal);
+}
+
+/* ---------- Hero ---------- */
+
+main {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding: 0 40px 64px;
+}
+
+.__hero_text {
+    max-width: 760px;
+}
+
+.__hero_text h2 {
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    letter-spacing: -0.02em;
+}
+
+/* Une seule séquence d'entrée : titre, texte, bouton */
+.__hero_text > * {
+    animation: __hero_in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.__hero_text > button {
+    animation-delay: 0.3s;
+}
+
+#__btn_hero {
+    margin-top: 20px;
+}
+
+@keyframes __hero_in {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__hero_text > * {
+        animation: none;
+    }
+
+    .__nav_item a::after {
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__card {
+        animation: none;
+    }
+
+    .__card_media,
+    .__genre_tabs label {
+        transition: none;
+    }
+}
+
+/* ----------------------------------------------------------- */
+                    /* STYLE MOBILE */
+/* ----------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .__container1 {
+        min-height: calc(100vh - 32px);
+        min-height: calc(100svh - 32px);
+        border-radius: 18px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        padding: 16px 20px;
+        gap: 12px;
+    }
+
+    /* Navigation sur sa propre ligne, défilable */
+    .__nav_item {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .__nav_item ul {
+        gap: 20px;
+        white-space: nowrap;
+    }
+
+    .__logo img {
+        height: 36px;
+    }
+
+    .__logo h1 {
+        font-size: 1.1rem;
+    }
+
+    .__exploring_btn {
+        padding: 0.6em 1.2em;
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding: 0 20px 40px;
+    }
+}

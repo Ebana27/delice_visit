@@ -1,11 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr-FR">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Accueil </title>
-</head>
-<body>
-	<h1>Delice Visit</h1>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Accueil</title>
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="./src/theme/global.css" />
+        <link rel="stylesheet" href="styles.css" />
+
+        <!-- Favicon -->
+        <link rel="icon" href="./favicon.png" />
+    </head>
+    <body>
+        <div class="__container1">
+            <!--=========================-->
+            <!-- Navbar -->
+            <!--=========================-->
+            <header>
+                <!--Logo De la compagnie/entreprise-->
+                <div class="__logo">
+                    <img src="./assets/images/Logo.png" alt="Logo du site" />
+                    <h1>Delice Visit</h1>
+                </div>
+
+                <div class="__nav_item">
+                    <nav aria-label="Navigation principale">
+                        <ul>
+                            <li><a href="index.html" aria-current="page">Accueil</a></li>
+                            <li><a href="#">Découvrir</a></li>
+                            <li><a href="#">Destination</a></li>
+                            <li><a href="#">Produit</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">À propos</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <a class="__btn __exploring_btn" href="#decouvrir">
+                    <span class="__btn_label">
+                        <span class="__btn_reel" data-text="Explorer plus">Explorer plus</span>
+                    </span>
+                </a>
+            </header>
+
+            <!--=========================-->
+            <!-- Hero -->
+            <!--=========================-->
+            <main>
+                <div class="__hero_text">
+                    <h2>La nature n'est pas un endroit à visiter. C'est chez vous.</h2>
+
+                    <button type="button" id="__btn_hero" class="__btn">
+                        <span class="__btn_label">
+                            <span class="__btn_reel" data-text="Commencer l'aventure">Commencer l'aventure</span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Vidéo en arrière-plan -->
+                <div class="__video_main" aria-hidden="true">
+                    <video
+                        src="./assets/videos/congo_hero.mp4"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="auto"
+                    ></video>
+                </div>
+            </main>
+        </div>
+
+        <!-- Section 1 : Notre mission (à venir) -->
+
+        <!--=========================-->
+        <!-- Section 2 : Destinations par genre -->
+        <!--=========================-->
+
+
+        <footer></footer>
+    </body>
 </html>

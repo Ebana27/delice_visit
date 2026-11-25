@@ -1,6 +1,46 @@
 /*
-* base.css 
+* base.css
 * ../../index.html
-* Fichier qui contient le style de base du site internet. 
+* Fichier qui contient le style de base du site internet.
 */
 
+/* ----------------------------------------------------------- */
+                    /* POLICES */
+/* ----------------------------------------------------------- */
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../../assets/fonts/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../../assets/fonts/Poppins-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ----------------------------------------------------------- */
+                    /* VARIABLES */
+/* ----------------------------------------------------------- */
+
+:root {
+    /* Palette (HSL) */
+    --eggshell: hsla(46, 52%, 92%, 1);
+    --lime-moss: hsla(72, 80%, 38%, 1);
+    --yellow-green: hsla(91, 68%, 47%, 1);
+    --pine-teal: hsla(162, 85%, 16%, 1);
+    --black: hsla(0, 0%, 0%, 1);
+
+    /* Typographie */
+    --font-title: "Montserrat", "Segoe UI", sans-serif;
+    --font-body: "Poppins", "Segoe UI", sans-serif;
+
+    /* Rayons */
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+}
