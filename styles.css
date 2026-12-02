@@ -78,7 +78,7 @@ header {
 
 .__nav_item ul {
     display: flex;
-    gap: 32px;
+    gap: 60px;
 }
 
 .__nav_item a {
