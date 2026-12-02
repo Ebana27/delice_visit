@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Découvrez les sites touristiques de la République du Congo avec Delice Visit : idées d’excursions, produits de voyage et contact WhatsApp." />
+    <meta name="description" content="Découvrez les sites touristiques de la République du Congo avec Delice Visit et préparez votre prochaine excursion." />
     <meta name="theme-color" content="#0b493a" />
     <title>Delice Visit — Explorez le Congo-Brazzaville</title>
     <link rel="icon" href="./favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./src/theme/global.css" />
     <link rel="stylesheet" href="./src/theme/site.css" />
   </head>
@@ -21,45 +24,34 @@
           <a href="./index.html" aria-current="page">Accueil</a>
           <a href="./src/pages/decouvrir.html">Découvrir</a>
           <a href="./src/pages/destinations.html">Destinations</a>
-          <a href="#produits">Boutique</a>
-          <a href="./src/pages/contact.html">Contact</a>
+          <a href="#produits">Produits</a>
+          <a href="#contact">Contact</a>
         </nav>
-        <a class="dv-button dv-button--outline" href="./src/pages/destinations.html">Préparer une escapade</a>
+        <a class="dv-button dv-button--outline" href="./src/pages/destinations.html">Explorer</a>
       </header>
 
       <main>
         <section class="dv-hero" aria-labelledby="hero-title">
-            <div class="dv-hero-media" aria-hidden="true">
-              <img src="./assets/images/tourism/nouabale-ndoki-canal.jpg" alt="" fetchpriority="high" />
-            </div>
+          <div class="dv-hero-media" aria-hidden="true">
+            <video class="dv-hero-video" autoplay muted loop playsinline preload="metadata" poster="./assets/images/tourism/nouabale-ndoki-canal.jpg">
+              <source src="./assets/videos/congo_hero.mp4" type="video/mp4" />
+            </video>
+          </div>
           <div class="dv-hero-copy">
             <p class="dv-eyebrow">République du Congo · Congo-Brazzaville</p>
-            <h1 id="hero-title">Le Congo se découvre <em>au grand air.</em></h1>
-            <p>Des gorges de la côte aux forêts du nord, partez à la rencontre des paysages et des trésors du Congo.</p>
+            <h1 id="hero-title">La nature n’est pas un endroit à visiter. <em>C’est chez vous.</em></h1>
+            <p>Partez à la découverte des paysages et des trésors du Congo.</p>
             <div class="dv-actions">
-              <a class="dv-button" href="./src/pages/destinations.html">Explorer les destinations <span aria-hidden="true">↗</span></a>
-              <a class="dv-text-link" href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">Parler de mon excursion</a>
-            </div>
-            <p class="dv-hero-note">Les excursions, tarifs et conditions d’accès se confirment directement avant le départ.</p>
-          </div>
-          <div class="dv-hero-stamp" aria-hidden="true"><span>Nature</span><b>&amp;</b><span>rencontres</span></div>
-        </section>
-
-        <section class="dv-section dv-intro" id="decouvrir" aria-labelledby="intro-title">
-          <div class="dv-section-kicker">Une invitation à explorer</div>
-          <div class="dv-intro-grid">
-            <h2 id="intro-title">Le voyage commence<br />près de chez vous.</h2>
-            <div>
-              <p>Delice Visit met en lumière les sites touristiques de la République du Congo et vous aide à préparer vos sorties. Choisissez une destination, renseignez-vous auprès des gestionnaires et contactez-nous pour imaginer votre itinéraire.</p>
-              <a class="dv-arrow-link" href="./src/pages/decouvrir.html">En savoir plus sur le Congo <span aria-hidden="true">↗</span></a>
+              <a class="dv-button" href="./src/pages/destinations.html">Commencer l’aventure <span aria-hidden="true">↗</span></a>
+              <a class="dv-text-link" href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">Nous contacter sur WhatsApp</a>
             </div>
           </div>
         </section>
 
         <section class="dv-section dv-dest-preview" aria-labelledby="preview-title">
           <div class="dv-section-heading">
-            <div><p class="dv-section-kicker">Terre, eau, forêt</p><h2 id="preview-title">Trois premières envies d’ailleurs</h2></div>
-            <a class="dv-arrow-link" href="./src/pages/destinations.html">Voir les six destinations <span aria-hidden="true">↗</span></a>
+            <div><p class="dv-section-kicker">À découvrir au Congo</p><h2 id="preview-title">Choisissez votre prochaine escapade</h2></div>
+            <a class="dv-arrow-link" href="./src/pages/destinations.html">Toutes les destinations <span aria-hidden="true">↗</span></a>
           </div>
           <div class="dv-preview-grid">
             <article class="dv-preview-card">
@@ -79,53 +71,32 @@
 
         <section class="dv-section dv-shop" id="produits" aria-labelledby="shop-title">
           <div class="dv-section-heading">
-            <div><p class="dv-section-kicker">La petite collection du voyageur</p><h2 id="shop-title">Emportez un morceau d’aventure</h2></div>
-            <p class="dv-demo-price-note">Objets et prix proposés pour cette maquette, à valider avant toute vente.</p>
+            <div><p class="dv-section-kicker">La collection du voyageur</p><h2 id="shop-title">Produits Delice Visit</h2></div>
           </div>
-          <div class="dv-product-grid">
-            <article class="dv-product-card">
-              <img src="./assets/images/products/gourde-delice.svg" alt="Illustration de la gourde Delice Visit portant le favicon de la marque" loading="lazy" />
-              <div class="dv-product-meta"><div><h3>Gourde de voyage</h3><p>Réutilisable · 600 ml</p></div><strong>7 500 <small>FCFA</small></strong></div>
-              <a class="dv-button dv-button--dark" href="./src/pages/form_payments.html">Demander cet article</a>
-            </article>
-            <article class="dv-product-card">
-              <img src="./assets/images/products/sac-delice.svg" alt="Illustration du sac cabas Delice Visit portant le favicon de la marque" loading="lazy" />
-              <div class="dv-product-meta"><div><h3>Le sac d’escapade</h3><p>Cabas en toile · format pratique</p></div><strong>4 000 <small>FCFA</small></strong></div>
-              <a class="dv-button dv-button--dark" href="./src/pages/form_payments.html">Demander cet article</a>
-            </article>
-            <article class="dv-product-card">
-              <img src="./assets/images/products/mug-delice.svg" alt="Illustration du mug isotherme Delice Visit portant le favicon de la marque" loading="lazy" />
-              <div class="dv-product-meta"><div><h3>Mug isotherme</h3><p>Pour les pauses sur la route</p></div><strong>6 500 <small>FCFA</small></strong></div>
-              <a class="dv-button dv-button--dark" href="./src/pages/form_payments.html">Demander cet article</a>
-            </article>
-            <article class="dv-product-card">
-              <img src="./assets/images/products/casquette-delice.svg" alt="Illustration de la casquette Delice Visit portant le favicon de la marque" loading="lazy" />
-              <div class="dv-product-meta"><div><h3>Casquette d’exploration</h3><p>Un essentiel des journées au soleil</p></div><strong>5 000 <small>FCFA</small></strong></div>
-              <a class="dv-button dv-button--dark" href="./src/pages/form_payments.html">Demander cet article</a>
-            </article>
+          <div class="__slider" aria-label="Produits Delice Visit, faites défiler pour voir chaque article">
+            <div class="__slider_track">
+              <article class="__slide">
+                <div class="__slide_text"><p>Gourde de voyage</p><span>Réutilisable · 600 ml</span><a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 7 500 FCFA</a></div>
+                <div class="__slide_img"><img src="./assets/images/products/gourde-delice.png" alt="Gourde de voyage Delice Visit, logo favicon imprimé" loading="lazy" /></div>
+              </article>
+              <article class="__slide">
+                <div class="__slide_text"><p>Sac d’escapade</p><span>Cabas en toile · format pratique</span><a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 4 000 FCFA</a></div>
+                <div class="__slide_img"><img src="./assets/images/products/sac-delice.png" alt="Sac d’escapade Delice Visit, logo favicon imprimé" loading="lazy" /></div>
+              </article>
+              <article class="__slide">
+                <div class="__slide_text"><p>Mug isotherme</p><span>Pour les pauses sur la route</span><a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 6 500 FCFA</a></div>
+                <div class="__slide_img"><img src="./assets/images/products/mug-delice.png" alt="Mug isotherme Delice Visit, logo favicon imprimé" loading="lazy" /></div>
+              </article>
+              <article class="__slide">
+                <div class="__slide_text"><p>Casquette d’exploration</p><span>Un essentiel des journées au soleil</span><a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 5 000 FCFA</a></div>
+                <div class="__slide_img"><img src="./assets/images/products/casquette-delice.png" alt="Casquette d’exploration Delice Visit, logo favicon brodé" loading="lazy" /></div>
+              </article>
+            </div>
           </div>
         </section>
 
-        <section class="dv-section dv-promos" aria-labelledby="promo-title">
-          <div class="dv-section-heading"><div><p class="dv-section-kicker">Des idées à partager</p><h2 id="promo-title">Les petites attentions Delice Visit</h2></div></div>
-          <div class="dv-promo-grid">
-            <article class="dv-promo-card dv-promo-card--kids">
-              <div class="dv-promo-art dv-promo-art--explore" aria-hidden="true"><span class="dv-sun">✳</span><span class="dv-leaf">⌁</span><span class="dv-footprint">••</span><span class="dv-promo-orbit"></span></div>
-              <h3 class="dv-promo-title">Dora <i>&amp;</i> Diego</h3>
-              <div class="dv-promo-copy"><p class="dv-promo-tag">L’exploration en famille</p><p>Dora l’exploratrice et Diego donnent aux enfants le goût de découvrir le monde. Retrouvez les programmes par les plateformes officielles, selon le catalogue disponible dans votre pays.</p><a class="dv-arrow-link" href="https://www.netflix.com/search?q=Dora" target="_blank" rel="noopener noreferrer">Rechercher Dora sur Netflix <span aria-hidden="true">↗</span></a></div>
-            </article>
-            <article class="dv-promo-card dv-promo-card--bakery">
-              <div class="dv-promo-art dv-promo-art--cherry" aria-hidden="true"><span class="dv-cherry">●<i>●</i></span><span class="dv-cup">☕</span><span class="dv-promo-orbit"></span></div>
-              <h3 class="dv-promo-title">La Cerise</h3>
-              <div class="dv-promo-copy"><p class="dv-promo-tag">Moungali · Boulangerie, pâtisserie &amp; salon de thé</p><p>Une pause gourmande à partager après une sortie. Exemple de campagne : <strong>CERISE10</strong>, remise proposée de 10 % à faire valider par La Cerise avant publication.</p><a class="dv-arrow-link" href="./src/pages/contact.html">Demander les conditions du coupon <span aria-hidden="true">↗</span></a></div>
-            </article>
-          </div>
-          <p class="dv-promo-footnote">Les deux partenariats, la disponibilité des contenus et le coupon sont des propositions de maquette à confirmer. Delice Visit ne diffuse pas de programmes vidéo.</p>
-        </section>
-
-        <section class="dv-contact-banner" aria-labelledby="contact-banner-title">
-          <div class="dv-contact-photo"><img src="./assets/images/contact-voyageur.jpg" alt="Voyageur prêt à partir à la découverte du Congo" loading="lazy" /></div>
-          <div class="dv-contact-copy"><p class="dv-section-kicker">On prépare ça ensemble ?</p><h2 id="contact-banner-title">Votre prochaine escapade commence par un message.</h2><p>Une destination en tête ou besoin d’idées ? Écrivez-nous et parlons de votre projet.</p><div class="dv-actions"><a class="dv-button" href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">Nous écrire sur WhatsApp</a><a class="dv-text-link" href="./src/pages/contact.html">Ouvrir le formulaire de contact</a></div><p class="dv-contact-tel"><a href="tel:+24267756084">+242 06 775 60 84</a> · <a href="mailto:contact@delicevisit.cg">contact@delicevisit.cg <small>(adresse de démonstration)</small></a></p></div>
+        <section class="dv-contact-banner dv-contact-simple" id="contact" aria-labelledby="contact-title">
+          <div class="dv-contact-copy"><p class="dv-section-kicker">Contact</p><h2 id="contact-title">On prépare votre excursion ?</h2><p>Écrivez-nous pour parler de votre prochaine sortie au Congo.</p><div class="dv-actions"><a class="dv-button" href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">Nous écrire sur WhatsApp</a><a class="dv-text-link" href="./src/pages/contact.html">Formulaire de contact</a></div><p class="dv-contact-tel"><a href="tel:+24267756084">+242 06 775 60 84</a></p></div>
         </section>
       </main>
 
@@ -133,12 +104,7 @@
         <div class="dv-footer-main">
           <div><a class="dv-brand dv-brand--footer" href="./index.html"><img src="./assets/images/Logo.png" alt="" width="42" height="42" /><span>Delice <b>Visit</b></span></a><p>Des idées d’escapades et de découvertes en République du Congo.</p></div>
           <div class="dv-footer-links"><h2>Explorer</h2><a href="./src/pages/destinations.html">Destinations</a><a href="./src/pages/decouvrir.html">Découvrir le Congo</a><a href="./src/pages/contact.html">Contact</a></div>
-          <div class="dv-footer-links"><h2>Nous joindre</h2><a href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">WhatsApp · +242 06 775 60 84</a><a href="mailto:contact@delicevisit.cg">contact@delicevisit.cg*</a><div class="dv-socials" aria-label="Réseaux sociaux de démonstration">
-            <a href="https://www.facebook.com/delicevisitcg/" aria-label="Facebook Delice Visit, profil à créer" title="Facebook — profil de démonstration à créer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/></svg></a>
-            <a href="https://www.instagram.com/delicevisit.cg/" aria-label="Instagram Delice Visit, profil à créer" title="Instagram — profil de démonstration à créer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dv-icon-fill" cx="17.5" cy="6.5" r="1"/></svg></a>
-            <a href="https://www.tiktok.com/@delicevisit.cg" aria-label="TikTok Delice Visit, profil à créer" title="TikTok — profil de démonstration à créer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11a4.2 4.2 0 1 1-3.4-4.1v3.2a1.1 1.1 0 1 0 .4.9V3h3c.3 2.2 1.6 3.8 4 4.2v3.1A8.2 8.2 0 0 1 14 8.5"/></svg></a>
-            <a href="https://www.youtube.com/@delicevisitcg" aria-label="YouTube Delice Visit, profil à créer" title="YouTube — profil de démonstration à créer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.2a2.8 2.8 0 0 0-2-2C18.2 4.7 12 4.7 12 4.7s-6.2 0-8 .5a2.8 2.8 0 0 0-2 2C1.5 9 1.5 12 1.5 12s0 3 .5 4.8a2.8 2.8 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a2.8 2.8 0 0 0 2-2c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8ZM10 15.5v-7l6 3.5z"/></svg></a>
-          </div><small>* Adresse e-mail et profils sociaux de démonstration, à remplacer par les comptes officiels.</small></div>
+          <div class="dv-footer-links"><h2>Nous joindre</h2><a href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">WhatsApp · +242 06 775 60 84</a></div>
         </div>
         <div class="dv-footer-bottom"><span>© Delice Visit · Congo-Brazzaville</span><a href="./src/pages/destinations.html">Les sites touristiques du Congo</a></div>
       </footer>
