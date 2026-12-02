@@ -1,8 +1,10 @@
 /* Thème éditorial Delice Visit — complément léger aux styles d’origine. */
 :root { --dv-forest: #0b493a; --dv-leaf: #aaf05d; --dv-cream: #f5f4ec; --dv-ink: #12251e; --dv-muted: #607067; --dv-paper: #fbfcf7; }
 .dv-page { color: var(--dv-ink); background: var(--dv-paper); }
-.dv-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 84px; padding: 14px clamp(20px, 4vw, 64px); color: #fff; }
+.dv-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 84px; padding: 14px clamp(20px, 4vw, 64px); color: var(--dv-forest); }
 .dv-header--light { color: var(--dv-ink); }
+.dv-header:not(.dv-header--light) .dv-brand b { color: var(--dv-forest); }
+.dv-header > .dv-button--outline { border-color: var(--dv-forest); color: var(--dv-forest); }
 .dv-brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; color: inherit; font-family: var(--font-title); font-size: 1.15rem; letter-spacing: -.04em; }
 .dv-brand img { width: 42px; height: 42px; object-fit: contain; }
 .dv-brand b { font-weight: 700; color: var(--dv-leaf); }
@@ -127,7 +129,7 @@
   .dv-brand { font-size: 1rem; }
   .dv-brand img { width: 36px; height: 36px; }
   .dv-header > .dv-button { min-height: 40px; padding: 9px 12px; font-size: .7rem; }
-  .dv-nav { gap: 18px; }
+  .dv-nav { flex-wrap: wrap; gap: 8px 14px; overflow: visible; }
   .dv-nav a { font-size: .82rem; }
   .dv-hero { min-height: 690px; margin: 0 9px 9px; padding: 34px 24px 42px; border-radius: 23px; }
   .dv-hero::after { background: linear-gradient(0deg, rgb(4 36 26 / 88%), rgb(4 36 26 / 23%) 100%); }
