@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contactez Delice Visit pour parler de votre prochaine excursion en République du Congo." />
+    <title>Contact — Delice Visit</title>
+    <link rel="icon" href="../../favicon.png" />
+    <link rel="stylesheet" href="../theme/global.css" />
+    <link rel="stylesheet" href="../theme/site.css" />
+    <link rel="stylesheet" href="./styles/contact.css" />
+  </head>
+  <body class="dv-contact-page">
+    <a class="dv-contact-back" href="../../index.html"><span aria-hidden="true">←</span> Retour au site</a>
+    <main class="dv-contact-layout">
+      <aside class="dv-contact-aside">
+        <a class="dv-brand dv-contact-brand" href="../../index.html"><img src="../../assets/images/Logo.png" alt="" width="48" height="48" /><span>Delice <b>Visit</b></span></a>
+        <p class="dv-contact-overline">Le Congo, autrement</p>
+        <h1>Votre prochaine belle histoire commence ici.</h1>
+        <p class="dv-contact-aside-copy">Parlez-nous du lieu que vous rêvez de découvrir. Nous pouvons vous aider à réfléchir à votre excursion et aux prochaines étapes.</p>
+        <div class="dv-contact-lines">
+          <a href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer"><span class="dv-contact-symbol" aria-hidden="true">◉</span><span><small>WhatsApp / téléphone</small><strong>+242 06 775 60 84</strong></span></a>
+          <a href="mailto:contact@delicevisit.cg"><span class="dv-contact-symbol" aria-hidden="true">✉</span><span><small>E-mail de démonstration</small><strong>contact@delicevisit.cg</strong></span></a>
+        </div>
+        <p class="dv-contact-aside-foot">Les coordonnées e-mail sont provisoires. Les horaires, tarifs et excursions doivent être confirmés avant tout déplacement.</p>
+      </aside>
+      <section class="dv-contact-form-panel" aria-labelledby="contact-title">
+        <p class="dv-contact-overline">Nous sommes à l’écoute</p>
+        <h2 id="contact-title">Écrivez-nous</h2>
+        <p class="dv-contact-lead">Quelques détails suffisent pour commencer la conversation.</p>
+        <form class="dv-demo-form" action="./contact-success.html" method="get">
+          <label for="contact-nom">Votre nom</label>
+          <input id="contact-nom" type="text" autocomplete="name" placeholder="Nom et prénom" required />
+          <label for="contact-email">Votre adresse e-mail</label>
+          <input id="contact-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required />
+          <label for="contact-sujet">De quoi souhaitez-vous parler ?</label>
+          <select id="contact-sujet" required>
+            <option value="" selected disabled>Choisir un sujet</option>
+            <option>Une excursion</option>
+            <option>Une destination</option>
+            <option>Un produit Delice Visit</option>
+            <option>Le coupon La Cerise</option>
+            <option>Autre demande</option>
+          </select>
+          <label for="contact-message">Votre message</label>
+          <textarea id="contact-message" rows="5" placeholder="Où aimeriez-vous aller ?" required></textarea>
+          <button class="dv-button dv-button--dark dv-contact-submit" type="submit">Envoyer le message <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="dv-demo-disclaimer"><strong>Mode démonstration :</strong> le formulaire ne transmet ni n’enregistre aucune donnée. Après validation, il ouvre simplement une page de confirmation.</p>
+        <a class="dv-contact-whatsapp" href="https://wa.me/24267756084" target="_blank" rel="noopener noreferrer">Vous préférez WhatsApp ? Écrivez directement au +242 06 775 60 84</a>
+      </section>
+    </main>
+  </body>
+</html>

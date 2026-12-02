@@ -1,0 +1,55 @@
+.dv-contact-page { min-height: 100svh; padding: 28px clamp(16px, 4vw, 58px); background: #f4f6f3; color: #182922; }
+.dv-contact-back { display: inline-flex; align-items: center; gap: 9px; color: #486157; font-size: .8rem; }
+.dv-contact-back:hover { color: var(--dv-forest); }
+.dv-contact-layout { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(390px, 1.18fr); width: min(1120px, 100%); min-height: min(750px, calc(100svh - 110px)); margin: 18px auto 0; overflow: hidden; border: 1px solid rgb(11 73 58 / 10%); border-radius: 28px; background: white; box-shadow: 0 28px 90px rgb(16 48 34 / 10%); }
+.dv-contact-aside { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(30px, 5vw, 58px); background: #0b493a; color: #fff; }
+.dv-contact-brand { margin-bottom: auto; }
+.dv-contact-brand b, .dv-success-brand b, .dv-order-brand b { color: #8dd04a; }
+.dv-contact-overline { color: #65a743; font-family: var(--font-title); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.dv-contact-aside .dv-contact-overline { margin-top: 48px; color: #b1e968; }
+.dv-contact-aside h1 { max-width: 440px; margin-top: 14px; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.06em; line-height: 1.02; }
+.dv-contact-aside-copy { max-width: 390px; margin-top: 17px; color: rgb(255 255 255 / 75%); font-size: .87rem; }
+.dv-contact-lines { display: grid; gap: 16px; width: 100%; margin-top: 35px; }
+.dv-contact-lines > a { display: flex; align-items: center; gap: 13px; color: white; }
+.dv-contact-lines > a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.dv-contact-symbol { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(255 255 255 / 40%); border-radius: 50%; color: #c6f487; font-size: 1.1rem; }
+.dv-contact-lines small, .dv-contact-lines strong { display: block; }
+.dv-contact-lines small { color: rgb(255 255 255 / 62%); font-size: .67rem; }
+.dv-contact-lines strong { margin-top: 2px; font-size: .85rem; font-weight: 400; }
+.dv-contact-aside-foot { margin-top: auto; padding-top: 30px; color: rgb(255 255 255 / 55%); font-size: .67rem; }
+.dv-contact-form-panel { align-self: center; width: min(560px, 100%); margin: auto; padding: clamp(30px, 5vw, 62px); }
+.dv-contact-form-panel h2 { margin-top: 9px; color: #17251f; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
+.dv-contact-lead { margin: 11px 0 25px; color: #637069; font-size: .86rem; }
+.dv-demo-form { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.dv-demo-form label { margin-top: 6px; color: #35453d; font-size: .75rem; font-weight: 700; }
+.dv-demo-form input, .dv-demo-form select, .dv-demo-form textarea { width: 100%; min-height: 46px; padding: 12px 14px; border: 1px solid #d9e0da; border-radius: 10px; background: #fff; color: #182922; font: inherit; font-size: .83rem; }
+.dv-demo-form textarea { min-height: 120px; resize: vertical; }
+.dv-demo-form input:focus, .dv-demo-form select:focus, .dv-demo-form textarea:focus { outline: 3px solid rgb(170 240 93 / 44%); border-color: #69a546; }
+.dv-contact-submit { width: 100%; margin-top: 9px; cursor: pointer; }
+.dv-demo-disclaimer { margin-top: 14px; color: #6f7c73; font-size: .67rem; line-height: 1.55; }
+.dv-contact-whatsapp { display: inline-block; margin-top: 17px; color: #287646; font-size: .72rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.dv-success-page { display: grid; place-items: center; }
+.dv-success-card, .dv-order-card { width: min(600px, 100%); margin: auto; padding: clamp(28px, 6vw, 58px); border: 1px solid rgb(11 73 58 / 10%); border-radius: 26px; background: #fff; box-shadow: 0 24px 70px rgb(16 48 34 / 9%); }
+.dv-success-brand, .dv-order-brand { margin-bottom: 34px; color: var(--dv-forest); }
+.dv-success-mark { display: grid; width: 54px; height: 54px; place-items: center; margin-bottom: 19px; border-radius: 50%; background: #e8f5d8; color: #337735; font-size: 1.65rem; }
+.dv-success-card h1, .dv-order-card h1 { margin-top: 9px; color: var(--dv-forest); font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.06em; line-height: 1.02; }
+.dv-success-card > p:not(.dv-contact-overline) { margin-top: 17px; color: #5d6e64; font-size: .87rem; }
+.dv-success-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 28px; }
+.dv-order-page { display: grid; place-items: center; }
+.dv-order-card { width: min(520px, 100%); }
+.dv-order-page .dv-contact-back { position: absolute; top: 30px; left: clamp(16px, 4vw, 58px); }
+.dv-order-notice { margin: 12px 0 18px; padding: 12px 14px; border-left: 3px solid #8bc34a; border-radius: 0 9px 9px 0; background: #f1f6eb; color: #506148; font-size: .75rem; }
+.dv-order-card .dv-demo-disclaimer { margin-top: 14px; }
+@media (max-width: 760px) {
+  .dv-contact-page { padding: 16px; }
+  .dv-contact-layout { grid-template-columns: 1fr; margin-top: 12px; }
+  .dv-contact-aside { padding: 28px 24px; }
+  .dv-contact-brand { margin-bottom: 25px; }
+  .dv-contact-aside .dv-contact-overline { margin-top: 14px; }
+  .dv-contact-aside h1 { font-size: 2.5rem; }
+  .dv-contact-lines { grid-template-columns: 1fr; margin-top: 25px; }
+  .dv-contact-aside-foot { padding-top: 22px; }
+  .dv-contact-form-panel { padding: 29px 23px; }
+  .dv-order-page { padding-top: 68px; }
+  .dv-order-page .dv-contact-back { top: 22px; left: 17px; }
+}
