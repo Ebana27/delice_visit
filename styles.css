@@ -1,32 +1,28 @@
 /*
 * styles.css
 * ./index.html
-* Styles propres à la page d'accueil : header, hero et vidéo de fond.
+* Styles propres à la page d'accueil : hero, découvrir, destinations,
+* produits (slider), contact, promos.
 */
 
 /* ----------------------------------------------------------- */
                     /* STYLE DESKTOP */
 /* ----------------------------------------------------------- */
-body, html {padding: 0; margin: 0;}
 
-/* Conteneur du hero : occupe l'écran (moins la marge et le padding du body) */
+/* ---------- Hero ---------- */
+
 .__container1 {
     position: relative;
     isolation: isolate; /* garde les z-index négatifs à l'intérieur du hero */
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 64px);
-    min-height: calc(100svh - 64px);
+    min-height: calc(100svh - 40px);
+    margin: 20px;
     overflow: hidden;
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    background-color: var(--pine-teal); /* couleur de secours si la vidéo ne charge pas */
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal); /* secours si la vidéo ne charge pas */
+    color: var(--white);
 }
-
-.__container1::selection {
-    background-color: transparent;
-}
-
-/* ---------- Vidéo en fond ---------- */
 
 .__video_main {
     position: absolute;
@@ -48,86 +44,17 @@ body, html {padding: 0; margin: 0;}
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-        linear-gradient(to top, hsla(162, 85%, 10%, 0.85) 0%, hsla(162, 85%, 10%, 0) 60%),
-        linear-gradient(to bottom, hsla(162, 85%, 10%, 0.6) 0%, hsla(162, 85%, 10%, 0) 50%);
     pointer-events: none;
+    background:
+        linear-gradient(to top, hsl(0 0% 0% / 85%) 0%, transparent 60%),
+        linear-gradient(to bottom, hsl(0 0% 0% / 60%) 0%, transparent 50%);
 }
-
-/* ---------- Navbar ---------- */
-
-header {
-    padding: 24px 40px;
-}
-
-.__logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.__logo img {
-    width: auto;
-    height: 44px;
-}
-
-.__logo h1 {
-    font-size: 1.25rem;
-    letter-spacing: 0.01em;
-}
-
-.__nav_item ul {
-    display: flex;
-    gap: 60px;
-}
-
-.__nav_item a {
-    position: relative;
-    padding-block: 6px;
-    font-size: 0.95rem;
-    color: white;
-}
-
-/* Soulignement qui se dessine au survol */
-.__nav_item a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
-    background-color: var(--yellow-green);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-
-.__nav_item a:hover::after,
-.__nav_item a:focus-visible::after,
-.__nav_item a[aria-current="page"]::after {
-    transform: scaleX(1);
-}
-
-/* Bouton "Explorer plus" : version contour */
-.__exploring_btn {
-    background-color: transparent;
-    border: 2px solid var(--eggshell);
-    color: var(--eggshell);
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.__exploring_btn:hover {
-    background-color: var(--eggshell);
-    color: var(--pine-teal);
-}
-
-/* ---------- Hero ---------- */
 
 main {
     display: flex;
     flex: 1;
     align-items: flex-end;
-    padding: 0 40px 64px;
+    padding: 0 var(--space-side) 64px;
 }
 
 .__hero_text {
@@ -139,7 +66,7 @@ main {
     letter-spacing: -0.02em;
 }
 
-/* Une seule séquence d'entrée : titre, texte, bouton */
+/* Une seule séquence d'entrée : titre, bouton */
 .__hero_text > * {
     animation: __hero_in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -153,35 +80,330 @@ main {
 }
 
 @keyframes __hero_in {
-    from {
-        opacity: 0;
-        transform: translateY(28px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .__hero_text > * {
-        animation: none;
-    }
+/* ---------- Section 1 : Découvrir ---------- */
+/* Grand bloc vert : texte en haut à gauche, gros titre au centre,
+   texte en bas à droite, lien dans le coin opposé (bas gauche) */
 
-    .__nav_item a::after {
-        transition: none;
-    }
+.__decouvrir_box {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 600px;
+    padding: 32px 40px;
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal);
+    color: var(--white);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .__card {
-        animation: none;
-    }
+.__decouvrir_top p,
+.__decouvrir_bottom p {
+    max-width: 260px;
+    font-size: 0.9rem;
+}
 
-    .__card_media,
-    .__genre_tabs label {
-        transition: none;
-    }
+.__decouvrir_title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 12vw, 11rem);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: var(--white);
+}
+
+.__decouvrir_bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.__decouvrir_bottom p {
+    text-align: right;
+}
+
+.__decouvrir_link {
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--yellow-green);
+    font-family: var(--font-title);
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+
+.__decouvrir_link:hover {
+    color: var(--yellow-green);
+}
+
+/* ---------- Section 2 : Destinations ---------- */
+/* Cartes empilées les unes sur les autres, chacune dépasse
+   légèrement vers le haut de la précédente */
+
+.__container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.__card {
+    position: sticky;
+    top: 20px;
+    height: min(60vh, 420px);
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal);
+    box-shadow: 0 -6px 24px hsl(0 0% 0% / 18%);
+}
+
+.__card:nth-child(2) { top: 48px; }
+.__card:nth-child(3) { top: 76px; }
+.__card:nth-child(4) { top: 104px; }
+.__card:nth-child(5) { top: 132px; }
+.__card:nth-child(6) { top: 160px; }
+
+.__card_img {
+    position: absolute;
+    inset: 0;
+}
+
+.__card_img img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+
+.__card_text {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 56px 28px 24px;
+    background: linear-gradient(to top, hsl(0 0% 0% / 75%), transparent);
+    color: var(--white);
+    font-family: var(--font-title);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Grosse flèche */
+.__card_arrow {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--yellow-green);
+    color: var(--pine-teal);
+    font-size: 1.8rem;
+    font-style: normal;
+    transition: transform 0.3s ease;
+}
+
+.__card:hover .__card_arrow {
+    transform: rotate(45deg);
+}
+
+/* ---------- Section 3 : Produits (slider) ---------- */
+/* Slider gauche vers droite : change de carte toutes les 8 s */
+
+.__slider {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--eggshell);
+}
+
+.__slider_track {
+    display: flex;
+    width: 400%; /* 4 cartes */
+    animation: __slide 32s ease-in-out infinite;
+}
+
+.__slider:hover .__slider_track {
+    animation-play-state: paused;
+}
+
+.__slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 32px;
+    width: 25%;
+    padding: 48px;
+}
+
+.__slide_text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    color: var(--pine-teal);
+}
+
+.__slide_text p {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.__slide_img img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+}
+
+/* Chaque carte reste 8 s, puis glisse vers la suivante */
+@keyframes __slide {
+    0%, 21%   { transform: translateX(0); }
+    25%, 46%  { transform: translateX(-25%); }
+    50%, 71%  { transform: translateX(-50%); }
+    75%, 96%  { transform: translateX(-75%); }
+    100%      { transform: translateX(0); }
+}
+
+/* Bouton rouge avec prix, qui tremble régulièrement */
+.__btn_price {
+    display: inline-block;
+    padding: 1em 1.8em;
+    border-radius: var(--radius-pill);
+    background-color: var(--red);
+    color: var(--white);
+    font-family: var(--font-title);
+    font-weight: 700;
+    animation: __shake 3s ease-in-out infinite;
+}
+
+.__btn_price:hover {
+    animation-duration: 0.6s;
+}
+
+@keyframes __shake {
+    0%, 14%, 100% { transform: translateX(0) rotate(0); }
+    2%  { transform: translateX(-6px) rotate(-2deg); }
+    4%  { transform: translateX(6px) rotate(2deg); }
+    6%  { transform: translateX(-5px) rotate(-1deg); }
+    8%  { transform: translateX(5px) rotate(1deg); }
+    10% { transform: translateX(-3px); }
+    12% { transform: translateX(3px); }
+}
+
+/* ---------- Section 4 : Contact ---------- */
+
+.__container_contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Un commentaire client */
+.__testimonial {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    margin: 0;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal);
+    color: var(--eggshell);
+}
+
+.__testimonial blockquote {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+.__testimonial figcaption {
+    color: var(--yellow-green);
+    font-size: 0.9rem;
+}
+
+.__contact_form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.__contact_form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.__contact_form input,
+.__contact_form textarea {
+    width: 100%;
+    padding: 0.9em 1.2em;
+    border: 2px solid var(--pine-teal);
+    border-radius: var(--radius-md);
+    font: inherit;
+}
+
+.__contact_form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.__contact_form .__btn {
+    align-self: flex-start;
+}
+
+/* ---------- Section 5 : Promos + Newsletter ---------- */
+
+.__promo_newsletter {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.__promo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.__promo_card1,
+.__promo_card2 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+}
+
+.__promo_card1 {
+    background-color: var(--pine-teal);
+    color: var(--white);
+}
+
+.__promo_card1 span {
+    color: var(--yellow-green);
+    font-weight: 700;
+}
+
+.__promo_card2 {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+.__promo_card2 img {
+    width: auto;
+    height: 64px;
+    margin-top: auto;
 }
 
 /* ----------------------------------------------------------- */
@@ -190,43 +412,67 @@ main {
 
 @media (max-width: 768px) {
     .__container1 {
-        min-height: calc(100vh - 32px);
-        min-height: calc(100svh - 32px);
+        margin: 10px;
+        min-height: calc(100svh - 20px);
         border-radius: 18px;
-    }
-
-    header {
-        flex-wrap: wrap;
-        padding: 16px 20px;
-        gap: 12px;
-    }
-
-    /* Navigation sur sa propre ligne, défilable */
-    .__nav_item {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-    }
-
-    .__nav_item ul {
-        gap: 20px;
-        white-space: nowrap;
-    }
-
-    .__logo img {
-        height: 36px;
-    }
-
-    .__logo h1 {
-        font-size: 1.1rem;
-    }
-
-    .__exploring_btn {
-        padding: 0.6em 1.2em;
-        font-size: 0.9rem;
     }
 
     main {
         padding: 0 20px 40px;
+    }
+
+    .__decouvrir_box {
+        min-height: 480px;
+        padding: 24px 20px;
+    }
+
+    .__decouvrir_bottom {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+    }
+
+    .__card {
+        height: 50vh;
+    }
+
+    .__card:nth-child(2) { top: 36px; }
+    .__card:nth-child(3) { top: 52px; }
+    .__card:nth-child(4) { top: 68px; }
+    .__card:nth-child(5) { top: 84px; }
+    .__card:nth-child(6) { top: 100px; }
+
+    .__slide {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+    }
+
+    .__container_contact,
+    .__promo_newsletter,
+    .__promo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__hero_text > * {
+        animation: none;
+    }
+
+    .__btn_price {
+        animation: none;
+    }
+
+    /* Slider : défilement manuel au lieu de l'animation */
+    .__slider {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .__slider_track {
+        animation: none;
+    }
+
+    .__slide {
+        scroll-snap-align: start;
     }
 }

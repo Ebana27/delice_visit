@@ -1,0 +1,272 @@
+/*
+* form_payments.css
+* ../form_payments.html
+* Styles propres à la page de paiement : choix du moyen de paiement,
+* champs Mobile Money / carte, récapitulatif.
+* Le header, le footer et les boutons viennent de ../../theme/global.css.
+*/
+
+/* ----------------------------------------------------------- */
+                    /* STYLE DESKTOP */
+/* ----------------------------------------------------------- */
+
+.__pay_page {
+    padding: 24px var(--space-side) 0;
+}
+
+.__pay_head {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.__pay_head h2 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    letter-spacing: -0.02em;
+    color: var(--pine-teal);
+}
+
+.__pay_head p {
+    margin-top: 12px;
+}
+
+.__pay_layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 32px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- Formulaire ---------- */
+
+.__pay {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    background-color: var(--eggshell);
+    color: var(--pine-teal);
+}
+
+/* Moyens de paiement : radios masqués + labels en cartes */
+.__pay_methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.__pay_methods legend {
+    margin-bottom: 12px;
+    padding: 0;
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.__pay_methods input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.__pay_methods label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: var(--white);
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.__pay_methods label img {
+    width: 44px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.__pay_methods label:hover {
+    border-color: var(--lime-moss);
+}
+
+.__pay_methods input:checked + label {
+    border-color: var(--pine-teal);
+    background-color: var(--pine-teal);
+    color: var(--white);
+}
+
+.__pay_methods input:focus-visible + label {
+    outline: 3px solid var(--yellow-green);
+    outline-offset: 3px;
+}
+
+/* ---------- Panneaux : un seul visible selon le choix ---------- */
+
+.__pay_panel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.__pay:has(#m_mtn:checked) .__panel_momo,
+.__pay:has(#m_airtel:checked) .__panel_momo,
+.__pay:has(#m_visa:checked) .__panel_card,
+.__pay:has(#m_mastercard:checked) .__panel_card {
+    display: flex;
+}
+
+/* Libellé du champ téléphone selon l'opérateur */
+.__lbl_airtel {
+    display: none;
+}
+
+.__pay:has(#m_airtel:checked) .__lbl_mtn {
+    display: none;
+}
+
+.__pay:has(#m_airtel:checked) .__lbl_airtel {
+    display: inline;
+}
+
+/* ---------- Champs ---------- */
+
+.__field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.__field input {
+    width: 100%;
+    padding: 0.9em 1.2em;
+    border: 2px solid var(--pine-teal);
+    border-radius: var(--radius-md);
+    background-color: var(--white);
+    font: inherit;
+}
+
+.__field small {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+}
+
+.__field_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.__pay_submit {
+    align-self: stretch;
+    text-align: center;
+}
+
+/* ---------- Récapitulatif ---------- */
+
+.__pay_summary {
+    position: sticky;
+    top: 24px;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal);
+    color: var(--eggshell);
+}
+
+.__pay_summary h3 {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.__pay_summary img {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    background-color: var(--eggshell);
+    object-fit: contain;
+}
+
+.__pay_summary dl {
+    margin: 0;
+}
+
+.__pay_summary dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid hsl(46 52% 92% / 25%);
+}
+
+.__pay_summary dt {
+    opacity: 0.8;
+}
+
+.__pay_summary dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.__pay_summary .__pay_total {
+    border-bottom: 0;
+    color: var(--yellow-green);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+}
+
+.__pay_secure {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* ----------------------------------------------------------- */
+                    /* STYLE MOBILE */
+/* ----------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .__pay_layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Le récapitulatif passe au-dessus du formulaire */
+    .__pay_summary {
+        position: static;
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .__pay_page {
+        padding: 16px 20px 0;
+    }
+
+    .__pay {
+        padding: 24px 20px;
+    }
+
+    .__pay_methods,
+    .__field_row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__pay_methods label {
+        transition: none;
+    }
+}

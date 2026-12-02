@@ -3,56 +3,169 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Accueil</title>
+        <title>Destinations - Delice Visit</title>
 
         <!-- Styles -->
-        <link rel="stylesheet" href="./src/theme/global.css" />
-        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="../theme/global.css" />
+        <link rel="stylesheet" href="./styles/destinations.css" />
 
         <!-- Favicon -->
-        <link rel="icon" href="./favicon.png" />
+        <link rel="icon" href="../../favicon.png" />
     </head>
     <body>
-        <div class="__container1">
-            <!--=========================-->
-            <!-- Navbar -->
-            <!--=========================-->
-            <header>
-                <!--Logo De la compagnie/entreprise-->
-                <div class="__logo">
-                    <img src="./assets/images/Logo.png" alt="Logo du site" />
-                    <h1>Delice Visit</h1>
-                </div>
+        <!--=========================-->
+        <!-- Navbar -->
+        <!--=========================-->
+        <header>
+            <!-- Logo de la compagnie/entreprise -->
+            <div class="__logo">
+                <img src="../../assets/images/Logo.png" alt="Logo de Delice Visit" />
+                <h1>Delice Visit</h1>
+            </div>
 
-                <div class="__nav_item">
-                    <nav aria-label="Navigation principale">
-                        <ul>
-                            <li><a href="index.html" aria-current="page">Accueil</a></li>
-                            <li><a href="./src/pages/decouvrir.html">Découvrir</a></li>
-                            <li><a href="./src/pages/destinations.html">Destination</a></li>
-                            <li><a href="./src/pages/produit.html">Produit</a></li>
-                            <li><a href="./src/pages/contact.html">Contact</a></li>
-                            <li><a href="#">À propos</a></li>
-                        </ul>
-                    </nav>
-                </div>
+            <div class="__nav_item">
+                <nav aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="../../index.html">Accueil</a></li>
+                        <li><a href="./decouvrir.html">Découvrir</a></li>
+                        <li><a href="./destinations.html" aria-current="page">Destinations</a></li>
+                        <li><a href="../../index.html#produit">Produits</a></li>
+                        <li><a href="../../index.html#contact">Contact</a></li>
+                        <li><a href="../../index.html#a-propos">À propos</a></li>
+                    </ul>
+                </nav>
+            </div>
 
-                <a class="__btn __exploring_btn" href="#decouvrir">
-                    <span class="__btn_label">
-                        <span class="__btn_reel" data-text="Explorer plus">Explorer plus</span>
-                    </span>
-                </a>
-            </header>
-
-    </div>
-
-        <!-- Section 1 : Notre mission (à venir) -->
+            <a class="__btn __exploring_btn" href="#liste-destinations">
+                <span class="__btn_label">
+                    <span class="__btn_reel" data-text="Explorer plus">Explorer plus</span>
+                </span>
+            </a>
+        </header>
 
         <!--=========================-->
-        <!-- Section 2 : Destinations par genre -->
+        <!-- Main -->
         <!--=========================-->
+        <main class="__dest_page">
+            <!-- Titre + recherche -->
+            <section class="__dest_head">
+                <h2>Destinations</h2>
+                <p>Trouvez le lieu qui vous ressemble, du fleuve aux grottes.</p>
 
+                <form class="__search" action="#" method="post" role="search">
+                    <input
+                        type="search"
+                        name="bar_recherche"
+                        placeholder="Rechercher un lieu…"
+                        aria-label="Rechercher un lieu"
+                    />
+                    <select name="type_recherche" aria-label="Type de recherche">
+                        <option value="recherche_simple">Recherche simple</option>
+                        <option value="recherche_ia">Recherche IA</option>
+                    </select>
+                    <button type="submit" class="__btn">Rechercher</button>
+                </form>
 
-        <footer></footer>
+                <!-- Filtres par région (CSS pur : boutons radio + :has) -->
+                <div class="__filters" role="radiogroup" aria-label="Filtrer par région">
+                    <input type="radio" name="region" id="f_toutes" checked />
+                    <label for="f_toutes">Toutes</label>
+
+                    <input type="radio" name="region" id="f_cuvette" />
+                    <label for="f_cuvette">Cuvette</label>
+
+                    <input type="radio" name="region" id="f_pool" />
+                    <label for="f_pool">Pool</label>
+
+                    <input type="radio" name="region" id="f_bouenza" />
+                    <label for="f_bouenza">Bouenza</label>
+                </div>
+            </section>
+
+            <!-- Liste des lieux -->
+            <section id="liste-destinations" class="__dest_grid">
+                <article class="__card_dest" data-region="pool">
+                    <img src="../../assets/images/fleuve-congo-4k.png" alt="Le fleuve Congo" loading="lazy" />
+            
+                    <div class="__card_dest_text">
+                        <span class="__card_dest_nom">
+                            <svg class="__pin" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+                                <circle cx="12" cy="10" r="2.6" />
+                            </svg>
+                            Le fleuve Congo
+                        </span>
+                        <span class="__card_dest_lieu">Pool · Un fleuve qui rassemble</span>
+                    </div>
+            
+                    <!-- Flèche : renvoie vers le site du lieu (remplace le href) -->
+                    <a class="__card_dest_link" href="https://www.exemple.com" target="_blank" rel="noopener noreferrer"
+                       aria-label="Visiter le site du fleuve Congo (nouvel onglet)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </a>
+                </article>
+            
+                <article class="__card_dest" data-region="cuvette">
+                    <img src="../../assets/images/fleuve-congo-4k.png" alt="Nom de l'endroit" loading="lazy" />
+            
+                    <div class="__card_dest_text">
+                        <span class="__card_dest_nom">
+                            <svg class="__pin" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+                                <circle cx="12" cy="10" r="2.6" />
+                            </svg>
+                            Nom de l'endroit
+                        </span>
+                        <span class="__card_dest_lieu">Cuvette · Phrase d'accroche</span>
+                    </div>
+            
+                    <a class="__card_dest_link" href="https://www.exemple.com" target="_blank" rel="noopener noreferrer"
+                       aria-label="Visiter le site de ce lieu (nouvel onglet)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </a>
+                </article>
+            
+                <!-- Copie le même bloc pour les autres lieux, en changeant data-region
+                     (pool, cuvette ou bouenza), l'image, le nom, l'accroche et le lien. -->
+            </section>
+        </main>
+
+        <!--=========================-->
+        <!-- Pied de page -->
+        <!--=========================-->
+        <footer class="__footer">
+            <!-- Container2 : bords arrondis vers le haut -->
+            <div class="__container2">
+                <div>
+                    <h3>DELICE VISIT</h3>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                </div>
+
+                <div>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+
+                    <div class="__footer_social">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">WhatsApp</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
     </body>
 </html>

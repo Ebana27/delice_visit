@@ -1,0 +1,252 @@
+/*
+* decouvrir.css
+* ../decouvrir.html
+* Styles propres à la page Découvrir : présentation, chiffres clés,
+* carte SVG interactive (CSS pur) et fiches des départements.
+* Le header, le footer et les boutons viennent de ../../theme/global.css.
+*/
+
+/* ----------------------------------------------------------- */
+                    /* STYLE DESKTOP */
+/* ----------------------------------------------------------- */
+
+.__dec_page {
+    padding: 24px var(--space-side) 0;
+}
+
+/* ---------- Présentation ---------- */
+
+.__dec_head {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.__dec_head h2 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    letter-spacing: -0.02em;
+    color: var(--pine-teal);
+}
+
+.__dec_head p {
+    margin-top: 16px;
+}
+
+/* ---------- Chiffres clés ---------- */
+
+.__dec_facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 64px;
+}
+
+.__fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 28px 24px;
+    border-radius: var(--radius-lg);
+    background-color: var(--eggshell);
+    color: var(--pine-teal);
+}
+
+.__fact strong {
+    font-family: var(--font-title);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    line-height: 1.1;
+}
+
+.__fact span {
+    font-size: 0.9rem;
+}
+
+/* ---------- Carte + fiches ---------- */
+
+.__dec_map {
+    max-width: 1100px;
+    margin: 0 auto;
+    scroll-margin-top: 24px;
+}
+
+.__dec_map_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.__map {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal);
+}
+
+.__map svg {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Départements : survol, focus clavier et département choisi */
+.__reg {
+    fill: var(--eggshell);
+    stroke: var(--pine-teal);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke; /* trait régulier quel que soit le zoom */
+    cursor: pointer;
+    transition: fill 0.25s ease;
+}
+
+.__reg_link:hover .__reg,
+.__reg_link:focus-visible .__reg {
+    fill: var(--yellow-green);
+}
+
+.__reg_link:focus-visible {
+    outline: none;
+}
+
+.__reg_link:focus-visible .__reg {
+    stroke: var(--black);
+    stroke-width: 3;
+}
+
+/* Zone de clic agrandie pour Brazzaville et Pointe-Noire (très petites) */
+.__hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+/* Département affiché dans la fiche */
+.__dec_map:has(#dep-sangha:target) #r-sangha,
+.__dec_map:has(#dep-likouala:target) #r-likouala,
+.__dec_map:has(#dep-cuvette:target) #r-cuvette,
+.__dec_map:has(#dep-cuvette-ouest:target) #r-cuvette-ouest,
+.__dec_map:has(#dep-plateaux:target) #r-plateaux,
+.__dec_map:has(#dep-pool:target) #r-pool,
+.__dec_map:has(#dep-lekoumou:target) #r-lekoumou,
+.__dec_map:has(#dep-niari:target) #r-niari,
+.__dec_map:has(#dep-bouenza:target) #r-bouenza,
+.__dec_map:has(#dep-kouilou:target) #r-kouilou,
+.__dec_map:has(#dep-brazzaville:target) #r-brazzaville,
+.__dec_map:has(#dep-pointe-noire:target) #r-pointe-noire {
+    fill: var(--lime-moss);
+}
+
+/* Étiquettes : ne bloquent pas le clic */
+.__map_labels {
+    pointer-events: none;
+}
+
+.__map_labels text {
+    fill: var(--black);
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+/* Brazzaville et Pointe-Noire : étiquettes hors de la carte, donc en clair */
+.__map_labels .__start {
+    fill: var(--white);
+    text-anchor: start;
+}
+
+.__leader {
+    stroke: var(--white);
+    stroke-width: 1.5;
+}
+
+/* ---------- Fiches des départements ---------- */
+
+.__dep_panel {
+    position: sticky;
+    top: 24px;
+}
+
+.__dep_card {
+    display: none;
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    background-color: var(--eggshell);
+    color: var(--pine-teal);
+    scroll-margin-top: 24px;
+}
+
+.__dep_card h3 {
+    margin-bottom: 12px;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.__dep_card p + p {
+    margin-top: 12px;
+}
+
+.__dep_chef {
+    color: var(--lime-moss);
+    font-weight: 700;
+}
+
+.__dep_districts {
+    padding-top: 12px;
+    border-top: 2px solid var(--white);
+    font-size: 0.9rem;
+}
+
+/* Fiche choisie */
+.__dep_card:target {
+    display: block;
+}
+
+/* Fiche par défaut, tant qu'aucun département n'est choisi */
+.__dep_panel:not(:has(.__dep_card:target)) .__dep_default {
+    display: block;
+}
+
+/* ----------------------------------------------------------- */
+                    /* STYLE MOBILE */
+/* ----------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .__dec_facts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .__dec_map_grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .__dep_panel {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .__dec_page {
+        padding: 16px 20px 0;
+    }
+
+    .__dec_facts {
+        margin-bottom: 40px;
+    }
+
+    .__map {
+        padding: 12px;
+    }
+
+    .__dep_card {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__reg {
+        transition: none;
+    }
+}

@@ -1,0 +1,131 @@
+/*
+* 404.css
+* ../../../404.html
+* Styles propres à la page 404 : bloc sombre arrondi, gros « 404 »,
+* message et boutons. Le header et les boutons viennent de global.css.
+*/
+
+/* ----------------------------------------------------------- */
+                    /* STYLE DESKTOP */
+/* ----------------------------------------------------------- */
+
+.__nf_page {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 40px);
+    margin: 20px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--pine-teal);
+    color: var(--white);
+}
+
+/* Halos décoratifs en fond */
+.__nf_page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 85%, hsl(91 68% 47% / 22%) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, hsl(72 80% 38% / 28%) 0%, transparent 40%);
+}
+
+/* ---------- Contenu ---------- */
+
+.__nf_main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px var(--space-side);
+    text-align: center;
+}
+
+.__nf_code {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: clamp(7rem, 26vw, 18rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--eggshell);
+}
+
+/* Le « 0 » flotte doucement */
+.__nf_zero {
+    display: inline-block;
+    color: var(--yellow-green);
+    animation: __nf_float 4s ease-in-out infinite;
+}
+
+@keyframes __nf_float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50%      { transform: translateY(-14px) rotate(6deg); }
+}
+
+.__nf_main h2 {
+    max-width: 640px;
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+}
+
+.__nf_text {
+    max-width: 520px;
+    color: var(--eggshell);
+}
+
+.__nf_actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* ---------- Pied de page ---------- */
+
+.__nf_footer {
+    padding: 20px var(--space-side);
+    font-size: 0.85rem;
+    text-align: center;
+    color: var(--eggshell);
+    opacity: 0.7;
+}
+
+/* ----------------------------------------------------------- */
+                    /* STYLE MOBILE */
+/* ----------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .__nf_page {
+        margin: 10px;
+        min-height: calc(100svh - 20px);
+        border-radius: 18px;
+    }
+
+    .__nf_main {
+        padding: 24px 20px;
+    }
+
+    .__nf_actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .__nf_actions .__btn {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .__nf_zero {
+        animation: none;
+    }
+}

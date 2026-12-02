@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Accueil</title>
+        <title>Accueil - Delice Visit</title>
 
         <!-- Styles -->
         <link rel="stylesheet" href="./src/theme/global.css" />
@@ -18,9 +18,9 @@
             <!-- Navbar -->
             <!--=========================-->
             <header>
-                <!--Logo De la compagnie/entreprise-->
+                <!-- Logo de la compagnie/entreprise -->
                 <div class="__logo">
-                    <img src="./assets/images/Logo.png" alt="Logo du site" />
+                    <img src="./assets/images/Logo.png" alt="Logo de Delice Visit" />
                     <h1>Delice Visit</h1>
                 </div>
 
@@ -29,15 +29,15 @@
                         <ul>
                             <li><a href="index.html" aria-current="page">Accueil</a></li>
                             <li><a href="./src/pages/decouvrir.html">Découvrir</a></li>
-                            <li><a href="./src/pages/destinations.html">Destination</a></li>
-                            <li><a href="./src/pages/produit.html">Produit</a></li>
-                            <li><a href="#">Contact</a></li>
-                            <li><a href="#">À propos</a></li>
+                            <li><a href="./src/pages/destinations.html">Destinations</a></li>
+                            <li><a href="#produit">Produits</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="#a-propos">À propos</a></li>
                         </ul>
                     </nav>
                 </div>
 
-                <a class="__btn __exploring_btn" href="#decouvrir">
+                <a class="__btn __exploring_btn1" href="#decouvrir">
                     <span class="__btn_label">
                         <span class="__btn_reel" data-text="Explorer plus">Explorer plus</span>
                     </span>
@@ -72,254 +72,273 @@
             </main>
         </div>
 
-        <!-- Section 1 : Notre mission (à venir) -->
-        <section style="margin: 0 0 100vh 0">
-            <h3>Devouvrir</h3>
+        <!--=========================-->
+        <!-- Section 1 : Découvrir -->
+        <!--=========================-->
+        <section id="decouvrir" class="__section">
+            <div class="__section_head">
+                <h2>Découvrir</h2>
+            </div>
 
-        <div style="background: green; margin: 20px; padding: 20px; border-radius: 20px; height: 600px; position: absolute; left: 0; right: 0;">
-            <div style="width: 200px; height: 20%; position: relative; left: 150vh; right: 0;">
-                <!--Textes gauche en haut-->
-                <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae exercitationem quae voluptates hic sunt sit libero eaque nisi eos minima.
-                </p>
+            <div class="__decouvrir_box">
+                <!-- Texte en haut à gauche -->
+                <div class="__decouvrir_top">
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae exercitationem quae voluptates hic sunt sit libero eaque nisi eos minima.
+                    </p>
+                </div>
+
+                <!-- Gros texte -->
+                <p class="__decouvrir_title">DELICE VISIT</p>
+
+                <!-- Texte en bas à droite, lien dans le coin opposé -->
+                <div class="__decouvrir_bottom">
+                    <a class="__decouvrir_link" href="./src/pages/decouvrir.html">En savoir plus</a>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae exercitationem quae voluptates hic sunt sit libero eaque nisi eos minima.
+                    </p>
+                </div>
             </div>
-            <div style="height: 60%; display: flex; align-items: center; justify-content: center;">
-                <!--Gros textes-->
-                <h2 style="font-size: 25vh; color: #FFFFFF;">DELICE VISIT</h2>
-            </div>
-            <div style="width: 200px; height: 20%; position: relative; right: 150vh; left: 0;">
-                <!--Textes droit en bas-->
-                <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae exercitationem quae voluptates hic sunt sit libero eaque nisi eos minima.
-                </p>
-                <!--lien à mettre au coin oposer-->
-                <a href="#">Link</a>
-            </div>
-        </div>
         </section>
 
         <!--=========================-->
-        <!-- Section 2 -->
+        <!-- Section 2 : Destinations -->
         <!--=========================-->
-        <section id="destination" style="color: black; margin: 20px; padding: 14px;">
-            <div style="text-align: center;">
-                <h2>Destination</h2>
-                <p>Decouvrir les lieux les plus magnifique de la Republique du Congo</p>
+        <section id="destination" class="__section">
+            <div class="__section_head">
+                <h2>Destinations</h2>
+                <p>Découvrez les lieux les plus magnifiques de la République du Congo.</p>
             </div>
 
+            <!-- 6 lieux incontournables, pour les touristes et les Congolais.
+                 Les cartes sont empilées et débordent légèrement vers le haut. -->
             <div class="__container">
-                <!--6 lieux incontournable au congo et beau, pour les touristes et les congolais-->
-                <!--
-                    - Le design : les cartes sont empiléés les uns sur les autres debordans legerement vers le haut 
-                -->
-                <div class="__card __card1">
-                    <div class="__card-img">
-                        <!--Background Image-->
-                        <img src="img/fleuve-congo-4k.png" alt="Logo">
+                <div class="__card">
+                    <div class="__card_img">
+                        <img src="./assets/images/fleuve-congo-4k.png" alt="Le fleuve Congo" loading="lazy" />
                     </div>
-                    <div class="__card-text">
-                        <span>
-                            Lorem ipsum dolor sit amet.
-                        </span>
-                        <i>
-                            <!--Icone : Grosse flèche-->
-                            /
-                        </i>
+                    <div class="__card_text">
+                        <span>Le fleuve Congo</span>
+                        <i class="__card_arrow" aria-hidden="true">↗</i>
                     </div>
                 </div>
 
-                <div class="__card __card1">
-                    <div class="__card-img">
-                        <!--Background Image-->
-                        <img src="img/fleuve-congo-4k.png" alt="Logo">
+                <div class="__card">
+                    <div class="__card_img">
+                        <img src="./assets/images/fleuve-congo-4k.png" alt="Destination 2" loading="lazy" />
                     </div>
-                    <div class="__card-text">
-                        <span>
-                            Lorem ipsum dolor sit amet.
-                        </span>
-                        <i>
-                            <!--Icone : Grosse flèche-->
-                            /
-                        </i>
+                    <div class="__card_text">
+                        <span>Destination 2</span>
+                        <i class="__card_arrow" aria-hidden="true">↗</i>
                     </div>
                 </div>
 
-                <div class="__card __card1">
-                    <div class="__card-img">
-                        <!--Background Image-->
-                        <img src="img/fleuve-congo-4k.png" alt="Logo">
+                <div class="__card">
+                    <div class="__card_img">
+                        <img src="./assets/images/fleuve-congo-4k.png" alt="Destination 3" loading="lazy" />
                     </div>
-                    <div class="__card-text">
-                        <span>
-                            Lorem ipsum dolor sit amet.
-                        </span>
-                        <i>
-                            <!--Icone : Grosse flèche-->
-                            /
-                        </i>
+                    <div class="__card_text">
+                        <span>Destination 3</span>
+                        <i class="__card_arrow" aria-hidden="true">↗</i>
                     </div>
                 </div>
 
-                <div class="__card __card1">
-                    <div class="__card-img">
-                        <!--Background Image-->
-                        <img src="img/fleuve-congo-4k.png" alt="Logo">
+                <div class="__card">
+                    <div class="__card_img">
+                        <img src="./assets/images/fleuve-congo-4k.png" alt="Destination 4" loading="lazy" />
                     </div>
-                    <div class="__card-text">
-                        <span>
-                            Lorem ipsum dolor sit amet.
-                        </span>
-                        <i>
-                            <!--Icone : Grosse flèche-->
-                            /
-                        </i>
+                    <div class="__card_text">
+                        <span>Destination 4</span>
+                        <i class="__card_arrow" aria-hidden="true">↗</i>
                     </div>
                 </div>
 
-                <div class="__card __card1">
-                    <div class="__card-img">
-                        <!--Background Image-->
-                        <img src="img/fleuve-congo-4k.png" alt="Logo">
+                <div class="__card">
+                    <div class="__card_img">
+                        <img src="./assets/images/fleuve-congo-4k.png" alt="Destination 5" loading="lazy" />
                     </div>
-                    <div class="__card-text">
-                        <span>
-                            Lorem ipsum dolor sit amet.
-                        </span>
-                        <i>
-                            <!--Icone : Grosse flèche-->
-                            /
-                        </i>
+                    <div class="__card_text">
+                        <span>Destination 5</span>
+                        <i class="__card_arrow" aria-hidden="true">↗</i>
                     </div>
                 </div>
 
-                <div class="__card __card1">
-                    <div class="__card-img">
-                        <!--Background Image-->
-                        <img src="img/fleuve-congo-4k.png" alt="Logo">
+                <div class="__card">
+                    <div class="__card_img">
+                        <img src="./assets/images/fleuve-congo-4k.png" alt="Destination 6" loading="lazy" />
                     </div>
-                    <div class="__card-text">
-                        <span>
-                            Lorem ipsum dolor sit amet.
-                        </span>
-                        <i>
-                            <!--Icone : Grosse flèche-->
-                            /
-                        </i>
+                    <div class="__card_text">
+                        <span>Destination 6</span>
+                        <i class="__card_arrow" aria-hidden="true">↗</i>
                     </div>
                 </div>
             </div>
         </section>
 
         <!--=========================-->
-        <!-- Section 3 -->
+        <!-- Section 3 : Produits -->
         <!--=========================-->
-        <section style="color: black;">
-           <h2>Produit</h2>
-            <!--Slider CSS gauche vers droite animation après 8s-->
-            <div class="slider">
-                <div class="card1">
-                    <div>
-                        <p>Paragraphe explicatif du du produit</p>
-                        <span>
-                            notes du produit etc...
-                        </span>
-                        <!-- Bouton Rouge avec prix et animation là où on a un shake du bouton -->
-                        <a href="./src/pages/form_payments.html">Link</a>
-                    </div>
-                    <div>
-                        <img src="img/produit.png" alt="Logo">
-                    </div>
-                </div>
+        <section id="produit" class="__section">
+            <div class="__section_head">
+                <h2>Produits</h2>
+            </div>
 
-                <div class="card2">
-                    <div>
-                        <p>Paragraphe explicatif du du produit</p>
-                        <span>
-                            notes du produit etc...
-                        </span>
-                        <!-- Bouton Rouge avec prix et animation là où on a un shake du bouton -->
-                        <a href="./src/pages/form_payments.html">Link</a>
+            <!-- Slider de gauche à droite, changement toutes les 8 s -->
+            <div class="__slider">
+                <div class="__slider_track">
+                    <div class="__slide">
+                        <div class="__slide_text">
+                            <p>Paragraphe explicatif du produit</p>
+                            <span>Notes du produit, etc.</span>
+                            <!-- Bouton rouge avec prix et animation (tremblement) -->
+                            <a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 5 000 FCFA</a>
+                        </div>
+                        <div class="__slide_img">
+                            <img src="./assets/images/produit.png" alt="Produit 1" loading="lazy" />
+                        </div>
                     </div>
-                    <div>
-                        <img src="img/produit.png" alt="Logo">
-                    </div>
-                </div>
 
-                <div class="card3">
-                    <div>
-                        <p>Paragraphe explicatif du du produit</p>
-                        <span>
-                            notes du produit etc...
-                        </span>
-                        <!-- Bouton Rouge avec prix et animation là où on a un shake du bouton -->
-                        <a href="./src/pages/form_payments.html">Link</a>
+                    <div class="__slide">
+                        <div class="__slide_text">
+                            <p>Paragraphe explicatif du produit</p>
+                            <span>Notes du produit, etc.</span>
+                            <a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 5 000 FCFA</a>
+                        </div>
+                        <div class="__slide_img">
+                            <img src="./assets/images/produit.png" alt="Produit 2" loading="lazy" />
+                        </div>
                     </div>
-                    <div>
-                        <img src="img/produit.png" alt="Logo">
-                    </div>
-                </div>
 
-                <div class="card4">
-                    <div>
-                        <p>Paragraphe explicatif du du produit</p>
-                        <span>
-                            notes du produit etc...
-                        </span>
-                        <!-- Bouton Rouge avec prix et animation là où on a un shake du bouton -->
-                        <a href="./src/pages/form_payments.html">Link</a>
+                    <div class="__slide">
+                        <div class="__slide_text">
+                            <p>Paragraphe explicatif du produit</p>
+                            <span>Notes du produit, etc.</span>
+                            <a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 5 000 FCFA</a>
+                        </div>
+                        <div class="__slide_img">
+                            <img src="./assets/images/produit.png" alt="Produit 3" loading="lazy" />
+                        </div>
                     </div>
-                    <div>
-                        <img src="img/produit.png" alt="Logo">
+
+                    <div class="__slide">
+                        <div class="__slide_text">
+                            <p>Paragraphe explicatif du produit</p>
+                            <span>Notes du produit, etc.</span>
+                            <a class="__btn_price" href="./src/pages/form_payments.html">Acheter · 5 000 FCFA</a>
+                        </div>
+                        <div class="__slide_img">
+                            <img src="./assets/images/produit.png" alt="Produit 4" loading="lazy" />
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!--=========================-->
-        <!-- Section 4 -->
+        <!-- Section 4 : Contact -->
         <!--=========================-->
-        <section style="color: black;">
-            <h2>Contactez-nous</h2>
-            <!--Contez-nous-->
+        <section id="contact" class="__section">
+            <div class="__section_head">
+                <h2>Contactez-nous</h2>
+            </div>
+
             <div class="__container_contact">
-                <div class="content">
-                    Section conatctavec 1 commentaire
-                </div>
-            </div>
+                <!-- Un commentaire client -->
+                <figure class="__testimonial">
+                    <blockquote>
+                        <p>« Un voyage inoubliable, une équipe aux petits soins. Je recommande Delice Visit les yeux fermés. »</p>
+                    </blockquote>
+                    <figcaption>Nom du client, Brazzaville</figcaption>
+                </figure>
 
-            <!--S'inspirer d'un template-->
-        </section>
-
-        <!--=========================-->
-        <!-- Section 5 -->
-        <!--=========================-->
-        <section style="color: black;">
-            <h2>
-                En savoir plus
-            </h2>
-            <div class="promo&ban">
-                <div class="promo">
-                    <div class="__promo_card1">
-                        <h3>
-                            Dora & Diego
-                        </h3>
-                        <p>
-                            Parce que à l'heure age explorer est une necessiter, delice visit vous offres le streaming sur Dora l'exploratrice et Diego <span>gratuitement</span>
-                        </p>
-                        <!-- Dora l'exploratrice et Diego -->
+                <form class="__contact_form" action="#" method="post">
+                    <div>
+                        <label for="contact_nom">Nom</label>
+                        <input type="text" id="contact_nom" name="nom" required />
                     </div>
-                    <div class="__promo_card1"></div>
+                    <div>
+                        <label for="contact_mail">Adresse e-mail</label>
+                        <input type="email" id="contact_mail" name="email" required />
+                    </div>
+                    <div>
+                        <label for="contact_message">Message</label>
+                        <textarea id="contact_message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="__btn">Envoyer</button>
+                </form>
+            </div>
+        </section>
+
+        <!--=========================-->
+        <!-- Section 5 : Promos + Newsletter -->
+        <!--=========================-->
+        <section class="__section">
+            <div class="__section_head">
+                <h2>En savoir plus</h2>
+            </div>
+
+            <div class="__promo_newsletter">
+                <div class="__promo">
+                    <div class="__promo_card1">
+                        <h3>Dora &amp; Diego</h3>
+                        <p>
+                            Parce qu'à l'heure actuelle explorer est une nécessité, Delice Visit vous offre le streaming de Dora l'exploratrice et Diego <span>gratuitement</span>.
+                        </p>
+                    </div>
+
+                    <div class="__promo_card2">
+                        <h3>La Cerise</h3>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, autem.
+                        </p>
+                        <img src="./assets/images/la-cerise.png" alt="Logo de La Cerise" loading="lazy" />
+                    </div>
                 </div>
 
-                <div class="banniere">
-                    <a href="">
-                        <img src="./assets/" alt="banière">
-                    </a>
+                <div class="__newsletter">
+                    <h3>Lettre d'information</h3>
+                    <p>Recevez nos nouveautés et nos offres.</p>
+                    <form action="#" method="post">
+                        <label for="label_mail">Adresse e-mail</label>
+                        <input type="email" id="label_mail" name="newsletter" placeholder="mon-email@exemple.com" required />
+                        <button type="submit" class="__btn">S'abonner</button>
+                    </form>
                 </div>
             </div>
         </section>
 
-        
-        <footer></footer>
+        <!--=========================-->
+        <!-- Pied de page -->
+        <!--=========================-->
+        <footer id="a-propos" class="__footer">
+            <!-- Container2 : bords arrondis vers le haut -->
+            <div class="__container2">
+                <div>
+                    <h3>DELICE VISIT</h3>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                </div>
+
+                <div>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+
+                    <div class="__footer_social">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">WhatsApp</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
     </body>
 </html>

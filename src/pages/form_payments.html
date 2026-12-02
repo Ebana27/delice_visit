@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr-FR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Paiement - Delice Visit</title>
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="../theme/global.css" />
+        <link rel="stylesheet" href="./styles/form_payments.css" />
+
+        <!-- Favicon -->
+        <link rel="icon" href="../../favicon.png" />
+    </head>
+    <body>
+        <!--=========================-->
+        <!-- Navbar -->
+        <!--=========================-->
+        <header>
+            <div class="__logo">
+                <img src="../../assets/images/Logo.png" alt="Logo de Delice Visit" />
+                <h1>Delice Visit</h1>
+            </div>
+
+            <div class="__nav_item">
+                <nav aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="../../index.html">Accueil</a></li>
+                        <li><a href="./decouvrir.html">Découvrir</a></li>
+                        <li><a href="./destinations.html">Destinations</a></li>
+                        <li><a href="../../index.html#produit">Produits</a></li>
+                        <li><a href="../../index.html#contact">Contact</a></li>
+                        <li><a href="../../index.html#a-propos">À propos</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <a class="__btn __exploring_btn" href="#paiement">
+                <span class="__btn_label">
+                    <span class="__btn_reel" data-text="Explorer plus">Explorer plus</span>
+                </span>
+            </a>
+        </header>
+
+        <!--=========================-->
+        <!-- Main -->
+        <!--=========================-->
+        <main class="__pay_page">
+            <section class="__pay_head">
+                <h2>Paiement</h2>
+                <p>Choisissez votre moyen de paiement, puis confirmez votre commande.</p>
+            </section>
+
+            <div class="__pay_layout">
+                <!-- Formulaire (CSS pur : boutons radio + :has) -->
+                <form id="paiement" class="__pay" action="#" method="post">
+                    <fieldset class="__pay_methods">
+                        <legend>Moyen de paiement</legend>
+
+                        <input type="radio" name="moyen" id="m_mtn" value="mtn_momo" checked />
+                        <label for="m_mtn">
+                            <img src="../../assets/images/paiement/mtn-momo.png" alt="" />
+                            <span>MTN MoMo</span>
+                        </label>
+
+                        <input type="radio" name="moyen" id="m_airtel" value="airtel_money" />
+                        <label for="m_airtel">
+                            <img src="../../assets/images/paiement/airtel-money.png" alt="" />
+                            <span>Airtel Money</span>
+                        </label>
+
+                        <input type="radio" name="moyen" id="m_visa" value="visa" />
+                        <label for="m_visa">
+                            <img src="../../assets/images/paiement/visa.png" alt="" />
+                            <span>Visa</span>
+                        </label>
+
+                        <input type="radio" name="moyen" id="m_mastercard" value="mastercard" />
+                        <label for="m_mastercard">
+                            <img src="../../assets/images/paiement/mastercard.png" alt="" />
+                            <span>Mastercard</span>
+                        </label>
+                    </fieldset>
+
+                    <!-- Mobile Money : MTN MoMo et Airtel Money -->
+                    <div class="__pay_panel __panel_momo">
+                        <div class="__field">
+                            <label for="pay_tel">
+                                Numéro
+                                <span class="__lbl_mtn">MTN MoMo</span>
+                                <span class="__lbl_airtel">Airtel Money</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="pay_tel"
+                                name="telephone"
+                                inputmode="tel"
+                                autocomplete="tel"
+                                placeholder="Votre numéro de téléphone"
+                            />
+                            <small>Une demande de confirmation sera envoyée sur ce numéro.</small>
+                        </div>
+                    </div>
+
+                    <!-- Carte bancaire : Visa et Mastercard -->
+                    <div class="__pay_panel __panel_card">
+                        <div class="__field">
+                            <label for="pay_nom">Nom sur la carte</label>
+                            <input type="text" id="pay_nom" name="nom_carte" autocomplete="cc-name" />
+                        </div>
+
+                        <div class="__field">
+                            <label for="pay_num">Numéro de carte</label>
+                            <input
+                                type="text"
+                                id="pay_num"
+                                name="numero_carte"
+                                inputmode="numeric"
+                                autocomplete="cc-number"
+                                placeholder="0000 0000 0000 0000"
+                            />
+                        </div>
+
+                        <div class="__field_row">
+                            <div class="__field">
+                                <label for="pay_exp">Date d'expiration</label>
+                                <input
+                                    type="text"
+                                    id="pay_exp"
+                                    name="expiration"
+                                    inputmode="numeric"
+                                    autocomplete="cc-exp"
+                                    placeholder="MM/AA"
+                                />
+                            </div>
+                            <div class="__field">
+                                <label for="pay_cvc">Cryptogramme visuel</label>
+                                <input
+                                    type="text"
+                                    id="pay_cvc"
+                                    name="cryptogramme"
+                                    inputmode="numeric"
+                                    autocomplete="cc-csc"
+                                    placeholder="3 chiffres"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="__btn __pay_submit">
+                        <span class="__btn_label">
+                            <span class="__btn_reel" data-text="Payer 5 000 FCFA">Payer 5 000 FCFA</span>
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Récapitulatif -->
+                <aside class="__pay_summary" aria-label="Récapitulatif de la commande">
+                    <h3>Votre commande</h3>
+
+                    <img src="../../assets/images/produit.png" alt="Produit commandé" loading="lazy" />
+
+                    <dl>
+                        <div>
+                            <dt>Produit</dt>
+                            <dd>Nom du produit</dd>
+                        </div>
+                        <div>
+                            <dt>Prix</dt>
+                            <dd>5 000 FCFA</dd>
+                        </div>
+                        <div class="__pay_total">
+                            <dt>Total</dt>
+                            <dd>5 000 FCFA</dd>
+                        </div>
+                    </dl>
+
+                    <p class="__pay_secure">Paiement sécurisé</p>
+                </aside>
+            </div>
+        </main>
+
+        <!--=========================-->
+        <!-- Pied de page -->
+        <!--=========================-->
+        <footer class="__footer">
+            <div class="__container2">
+                <div>
+                    <h3>DELICE VISIT</h3>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                </div>
+
+                <div>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+                    <p>
+                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo debitis incidunt sequi quam, nihil neque iusto eaque dolorum.
+                    </p>
+
+                    <div class="__footer_social">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">WhatsApp</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
